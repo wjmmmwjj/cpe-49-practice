@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-Hant" data-version="20261209-r30">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="CPE 一星 49 題中文題意、C++ 範例與線上編譯練習。">
+  <title>CPE 49 題實戰練習</title>
+  <link rel="stylesheet" href="./style.css?v=20261209-r30">
+</head>
+<body data-view="question">
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="CPE 練習首頁"><span class="brand-mark">C</span><span>CPE<span class="brand-light"> / PRACTICE</span></span></a>
+    <div class="top-meta"><span class="official-dot"></span><span>一星選集 · 49 題</span><span class="top-separator">2027 起官方改用 CPE56</span></div>
+    <div class="header-actions">
+      <div class="timer-wrap"><span class="timer-label">模擬計時</span><strong id="timerDisplay">03:00:00</strong><button id="timerToggle" class="timer-button">開始</button></div>
+      <button id="examMode" class="exam-button" aria-pressed="false">模擬考模式</button>
+    </div>
+  </header>
+  <div id="loadNotice" class="load-notice" role="status"><span id="loadMessage">正在載入 49 題完整題庫…</span><button id="retryLoad" type="button">重新載入</button></div>
+  <noscript><p class="load-notice">請啟用 JavaScript 以使用題庫和程式編輯器。</p></noscript>
+
+  <div class="mobile-switch" role="tablist" aria-label="切換練習區域">
+    <button class="mobile-tab active" data-view="question" role="tab" aria-selected="true">題目區</button>
+    <button class="mobile-tab" data-view="practice" role="tab" aria-selected="false">練習區</button>
+  </div>
+
+  <div class="app-layout">
+    <aside class="catalog">
+      <div class="catalog-head">
+        <div><p class="eyebrow">PROBLEM SET</p><h2>一星題庫</h2></div>
+        <span id="solvedCount" class="count-pill">0 / 49</span>
+      </div>
+      <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜尋題號或名稱" autocomplete="off"></label>
+      <div class="catalog-progress"><span id="progressText">完成進度</span><div class="progress-track"><span id="progressBar"></span></div></div>
+      <p class="practice-order-note" title="依所需語法、演算法與細節安排，屬於建議練習順序，並非官方難度">練習順序：由簡單到困難</p>
+      <nav id="problemList" class="problem-list" aria-label="49 題列表"></nav>
+      <div class="catalog-foot"><span>官方指定選集</span><a href="https://cpe.mcu.edu.tw/environment.php#starList" target="_blank" rel="noopener">查看官方題庫</a></div>
+    </aside>
+
+    <main class="workspace">
+      <section class="pane question-pane" aria-label="題目區">
+        <div class="problem-heading">
+          <label class="mobile-problem-picker">選擇題目<select id="problemSelect" aria-label="選擇題目"></select></label>
+          <div class="problem-kicker"><span id="problemId" class="problem-id">UVA 100</span><span class="dot-divider">·</span><span id="practiceDifficulty"></span></div>
+          <h1 id="problemTitle">The 3n + 1 Problem</h1>
+          <div class="problem-actions">
+            <button id="prevProblem" class="subtle-button">上一題</button>
+            <button id="nextProblem" class="subtle-button">下一題</button>
+            <button id="solutionToggle" class="subtle-button">查看範例程式</button>
+            <button id="doneToggle" class="done-button" aria-pressed="false">標記完成</button>
+            <button id="starToggle" class="star-button" aria-pressed="false">☆ 標記不熟</button>
+          </div>
+          <div class="problem-source"><span>原始題目網址：</span><a id="originalProblemLink" href="https://onlinejudge.org/external/1/100.html" target="_blank" rel="noopener noreferrer">https://onlinejudge.org/external/1/100.html</a></div>
+          <div class="records-tools"><span id="recordStorageStatus" role="status">正在檢查學習紀錄…</span><div><button id="exportRecords" class="small-link" type="button">匯出紀錄備份</button><button id="importRecords" class="small-link" type="button" title="合併備份，保留目前已有的程式">合併備份</button><input id="recordsFile" type="file" accept=".json,application/json" hidden></div></div>
+        </div>
+
+        <div class="statement-caption"><span>英文原始題面全文 · UVA 官方題面 · 離線</span><span>反白單字查中文</span></div>
+        <article class="english-paper" aria-label="Complete original UVa problem statement">
+          <header class="paper-heading"><img id="uvaLogo" class="paper-logo" alt="UVa Online Judge"><div class="paper-title"><span id="paperProblemId" class="paper-number">100</span><h2 id="paperProblemTitle">The 3n + 1 problem</h2></div></header>
+          <div id="originalStatementText" class="original-statement"></div>
+        </article>
+
+        <div class="statement-card">
+          <div class="section-label"><span class="section-number">01</span><h2>題意摘要</h2><span class="translation-label">中文整理</span></div>
+          <p id="problemZh" class="statement-copy"></p>
+          <div class="io-grid">
+            <article class="io-card"><div class="section-label small"><span class="section-number">IN</span><h3>輸入</h3></div><p id="problemInput"></p></article>
+            <article class="io-card"><div class="section-label small"><span class="section-number">OUT</span><h3>輸出</h3></div><p id="problemOutput"></p></article>
+          </div>
+        </div>
+        <article class="lesson-card" aria-label="逐題詳細教學">
+          <div class="section-label"><span class="section-number">逐題教學</span><h2>題目拆解與程式逐行說明</h2></div>
+          <section class="lesson-section"><h3>題目要你完成什麼</h3><p id="lessonGoal"></p></section>
+          <div class="lesson-grid">
+            <section class="lesson-section"><h3>輸入資料怎麼讀</h3><ol id="lessonInput"></ol></section>
+            <section class="lesson-section"><h3>輸出格式怎麼寫</h3><ol id="lessonOutput"></ol></section>
+          </div>
+          <section class="lesson-section"><h3>範例怎麼一步步得到答案</h3><p id="lessonWalkthrough"></p></section>
+          <section class="lesson-section"><h3>解題步驟</h3><ol id="lessonPlan"></ol></section>
+          <section id="solutionBox" class="lesson-section annotated-solution-section">
+            <h3>完整範例程式 · 每行中文註解</h3>
+            <p id="problemIdea" class="idea-copy"></p>
+            <p class="lesson-hint">使用一般陣列、基本迴圈與 if/else。程式與註解放在一起，複製後即可貼進 C++ 編譯器。</p>
+            <div class="solution-code-head"><span>C++14 · 完整程式碼</span><button id="copySolution" class="copy-button">複製範例程式（含註解）</button></div>
+            <pre id="solutionCode" class="annotated-code" tabindex="0" aria-label="完整範例程式與中文註解"></pre>
+            <button id="loadSolution" class="load-button">載入範例到練習區</button>
+            <p id="copyStatus" class="copy-status" role="status" aria-live="polite"></p>
+          </section>
+        </article>
+        <div class="statement-footer"><span class="info-icon">i</span><p><strong id="offlineStatus" class="offline-status" aria-live="polite">本機版支援離線讀題與 C++ 編譯</strong></p></div>
+      </section>
+
+      <section class="pane practice-pane" aria-label="C++ 練習區">
+        <div class="practice-head">
+          <div><p class="eyebrow">CODE WORKSPACE</p><h2>練習區</h2></div>
+          <div class="editor-tools">
+            <span class="language-chip"><span class="cpp-icon">C++</span><span id="compilerLabel">C++14 · 本機編譯器</span></span>
+            <button id="resetCode" class="icon-button" title="還原初始程式" aria-label="還原初始程式">重設</button>
+          </div>
+        </div>
+        <div class="editor-toolbar"><span class="file-tab"><span class="file-dot"></span> main.cpp</span><span class="save-status" id="saveStatus" title="程式碼、測資和完成狀態會保存在此瀏覽器">程式與測資自動儲存</span></div>
+        <label class="sr-only" for="codeArea">C++ 程式碼編輯區</label>
+        <textarea id="codeArea" class="code-editor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="C++ 程式碼編輯區"></textarea>
+        <div id="cppEditor" class="cpp-editor" hidden></div>
+        <div class="editor-statusbar"><span id="editorPosition">行 1，欄 1</span><span>縮排 4 格 · 自動括號配對</span></div>
+        <div class="input-head"><div><span class="input-title">標準輸入</span><span class="input-hint">STDIN · 範例測資</span></div><div class="input-actions"><button id="loadSampleInput" class="small-link">載入範例</button><button id="autoInput" class="small-link" title="填入本題範例測資並立即編譯執行">自動輸入</button><button id="clearInput" class="small-link">清除</button></div></div>
+        <label class="sr-only" for="stdinArea">程式輸入測資</label>
+        <textarea id="stdinArea" class="stdin-editor" spellcheck="false" placeholder="在這裡貼上輸入測資，按「編譯並執行」查看結果。" aria-label="程式輸入測資"></textarea>
+        <details class="expected-output" open><summary>預期輸出</summary><pre id="expectedOutput" class="sample-code"></pre></details>
+        <div id="localCompilerHelp" class="local-compiler-help" hidden><p>離線編譯請使用電腦內的「啟動CPE練習.bat」。</p><a href="http://127.0.0.1:8000/">開啟本機離線版</a></div>
+        <div class="run-row"><div class="run-note"><span class="run-dot"></span><span id="compilerStatus">正在準備本機編譯器</span></div><button id="runButton" class="run-button"><span class="play-icon">▶</span> 編譯並執行 <kbd>Ctrl ↵</kbd></button></div>
+        <section class="output-panel" aria-live="polite">
+          <div class="output-head"><span><span class="output-dot"></span>執行結果</span><button id="clearOutput" class="small-link">清除</button></div>
+          <div id="verdictPanel" class="verdict-panel" role="status" hidden><strong id="verdictLabel"></strong><span id="verdictDetail"></span></div>
+          <pre id="output" class="output-body">執行結果會顯示在這裡。</pre>
+        </section>
+        <div class="compiler-note"><span class="info-icon">i</span><p id="compilerNote">本機版使用 MinGW GCC 6.3.0 與 C++14，可離線編譯及執行。正式判題仍以 CPE 考試系統為準。</p></div>
+      </section>
+    </main>
+  </div>
+  <aside id="wordPopup" class="word-popup" role="dialog" aria-label="離線單字中文意思" aria-live="polite" hidden>
+    <div class="word-popup-head"><span>離線英漢字典</span><button id="closeWordPopup" type="button" aria-label="關閉中文意思">×</button></div>
+    <h3 id="selectedWord"></h3>
+    <p id="wordBase" class="word-base" hidden></p>
+    <p id="wordMeaning" class="word-meaning"></p>
+  </aside>
+  <script src="./bootstrap.js?v=20261209-r30"></script>
+  <script src="./catalog.js?v=20261209-r30"></script>
+  <script src="./statements.js?v=20261209-r30"></script>
+  <script src="./teaching.js?v=20261209-r30"></script>
+  <script src="./editor.js?v=20261209-r30"></script>
+  <script src="./progress.js?v=20261209-r30"></script>
+  <script src="./app.js?v=20261209-r30"></script>
+  <script src="./dictionary.js?v=20261209-r30"></script>
+  <script src="./word-lookup.js?v=20261209-r30"></script>
+</body>
+</html>

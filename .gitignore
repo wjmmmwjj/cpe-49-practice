@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.toolchain/
+offline-package/
+*.log
+node_modules/
+學習紀錄/
+
+.openai/
