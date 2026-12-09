@@ -1,7 +1,8 @@
 (function () {
   "use strict";
+  // Keep the original cpe49-* keys so upgrading the collection never resets old records.
   const local = ["127.0.0.1", "localhost"].includes(location.hostname);
-  const validIds = new Set((window.CPE_CATALOG?.problems || []).map(p => p.id));
+  const validIds = new Set([...(window.CPE_CATALOG?.problems || []), ...(window.CPE_CATALOG?.legacyProblems || [])].map(p => p.id));
   const pendingKey = "cpe49-pending-disk";
   let pending = read(pendingKey);
   if (!pending || typeof pending !== "object" || Array.isArray(pending)) pending = {};
@@ -17,7 +18,7 @@
   function put(key, value) { localStorage.setItem(key, JSON.stringify(value)); }
   function snapshot() {
     const values = {};
-    ["cpe49-code", "cpe49-done", "cpe49-starred", "cpe49-current"].concat(
+    ["cpe49-code", "cpe49-done", "cpe49-starred", "cpe49-current", "cpe49-collection"].concat(
       Array.from(validIds, id => "cpe49-input-" + id)
     ).forEach(key => { const value = read(key); if (value !== null) values[key] = value; });
     return values;
@@ -27,7 +28,7 @@
     const status = document.getElementById("recordStorageStatus");
     if (status) {
       const done = read("cpe49-done"), stars = read("cpe49-starred");
-      status.textContent = "完成 " + (Array.isArray(done) ? done.length : 0) + " 題 · ★ " + (Array.isArray(stars) ? stars.length : 0) + " 題 · " + text;
+      status.textContent = "全部紀錄（含舊版）：完成 " + (Array.isArray(done) ? done.length : 0) + " 題 · ★ " + (Array.isArray(stars) ? stars.length : 0) + " 題 · " + text;
     }
     const save = document.getElementById("saveStatus");
     if (save) save.textContent = text;
@@ -98,6 +99,8 @@
       enqueue("input", Number(key.slice(12)), value);
     } else if (key === "cpe49-current" && value !== previous) {
       enqueue("current", value, value);
+    } else if (key === "cpe49-collection" && value !== previous) {
+      enqueue("collection", window.CPE_CATALOG.problems[0].id, value);
     }
     put(pendingKey, pending);
     clearTimeout(timer);

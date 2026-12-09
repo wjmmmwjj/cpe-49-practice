@@ -33,6 +33,8 @@ class ProgressStore:
                 result[key] = sorted({pid for pid in value if type(pid) is int and pid in self.ids})
             elif key == "cpe49-current" and type(value) is int and value in self.ids:
                 result[key] = value
+            elif key == "cpe49-collection" and value in ("cpe56", "legacy49"):
+                result[key] = value
             elif key.startswith("cpe49-input-") and key[12:].isdigit() and int(key[12:]) in self.ids and isinstance(value, str):
                 if len(value.encode("utf-8")) > 1024 * 1024:
                     raise ValueError("單題測資超過儲存上限。")
@@ -112,6 +114,8 @@ class ProgressStore:
                     values[key] = sorted(selected)
                 elif kind == "current" and value == pid:
                     values["cpe49-current"] = pid
+                elif kind == "collection" and value in ("cpe56", "legacy49"):
+                    values["cpe49-collection"] = value
                 else:
                     raise ValueError("紀錄內容不符合格式。")
             if state["values"] != before["values"]:

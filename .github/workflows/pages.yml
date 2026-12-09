@@ -37,6 +37,8 @@ jobs:
           node scripts/check-editor.mjs
           node scripts/check-progress.mjs
           python3 scripts/check-progress.py
+          python3 scripts/check-cpe56-solutions.py --native
+          python3 scripts/check-cpe56-solutions.py --native --regression
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload website only

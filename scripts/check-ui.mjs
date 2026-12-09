@@ -61,8 +61,11 @@ function boot(seed = {}, hostname = "127.0.0.1") {
   return {elements, store, context, payloads, windowEvents, getCopied: () => copied, setResponse: r => {response = r;}};
 }
 const ui = boot(), e = ui.elements;
-assert.equal(e.problemList.children.length,49);
-assert.equal(e.problemSelect.children.length,49);
+const officialList=JSON.parse(readFileSync(new URL('cpe56-source.json',import.meta.url),'utf8'));
+assert.deepEqual(catalog.problems.map(p=>p.id).sort((a,b)=>a-b),officialList.problems.map(p=>p.id).sort((a,b)=>a-b),'Catalog must exactly match the official CPE56 list');
+assert.equal(catalog.legacyProblems.length,49);
+assert.equal(e.problemList.children.length,56);
+assert.equal(e.problemSelect.children.length,56);
 assert.equal(e.prevProblem.disabled,true);
 for (const p of catalog.problems) {
   e.problemSelect.value = String(p.id);
@@ -119,17 +122,17 @@ e.codeArea.value+="\n// edit"; await e.codeArea.fire("input");
 assert.equal(e.verdictPanel.hidden,true,"Editing code must clear a previous verdict");
 await e.examMode.fire("click"); assert.equal(e.solutionBox.hidden,true); assert.equal(e.solutionToggle.disabled,true); assert.equal(e.loadSolution.disabled,true);
 await e.examMode.fire("click"); assert.equal(e.solutionToggle.disabled,false);
-await e.doneToggle.fire("click"); assert.equal(e.solvedCount.textContent,"1 / 49");
-e.search.value="10222"; await e.search.fire("input"); assert.equal(e.problemList.children.length,1);
+await e.doneToggle.fire("click"); assert.equal(e.solvedCount.textContent,"1 / 56");
+e.search.value="12289"; await e.search.fire("input"); assert.equal(e.problemList.children.length,1);
 const corrupt = boot({"cpe49-code":42,"cpe49-done":"bad","cpe49-input-100":9});
 assert.ok(corrupt.elements.codeArea.value.includes("main"));
 assert.equal(corrupt.elements.stdinArea.value,catalog.problems[0].sample.input);
-const changed = catalog.problems.find(p => p.previousInput);
+const changed = catalog.legacyProblems.find(p => p.previousInput);
 const priorCode = "// code saved before the example update\nint main() {}\n";
-const migrated = boot({"cpe49-current":changed.id, "cpe49-code":{[changed.id]:priorCode}, ["cpe49-input-"+changed.id]:changed.previousInput});
+const migrated = boot({"cpe49-collection":"legacy49","cpe49-current":changed.id, "cpe49-code":{[changed.id]:priorCode}, ["cpe49-input-"+changed.id]:changed.previousInput});
 assert.equal(migrated.elements.codeArea.value,priorCode,"Updating examples must preserve saved code");
 assert.equal(migrated.elements.stdinArea.value,changed.sample.input);
-const custom = boot({"cpe49-current":100, "cpe49-code":{"100":"// personal code"}, "cpe49-input-100":"custom", "cpe49-done":[100,299]});
+const custom = boot({"cpe49-collection":"legacy49","cpe49-current":100, "cpe49-code":{"100":"// personal code"}, "cpe49-input-100":"custom", "cpe49-done":[100,299]});
 assert.equal(custom.elements.codeArea.value,"// personal code");
 assert.equal(custom.elements.stdinArea.value,"custom");
 assert.equal(custom.elements.solvedCount.textContent,"2 / 49","Reordering must preserve completed problem ids");
@@ -143,7 +146,7 @@ assert.equal(se.starToggle.attrs["aria-pressed"],"true","Star must survive a rel
 assert.equal(se.codeArea.value,"// personal code","Starring must preserve the saved draft");
 assert.equal(se.stdinArea.value,"custom");
 assert.equal(se.solvedCount.textContent,"2 / 49","Star must be independent of completed status");
-const starIndex = catalog.problems.findIndex(p => p.id === 100);
+const starIndex = catalog.legacyProblems.findIndex(p => p.id === 100);
 assert.ok(se.problemList.children[starIndex].children.some(x => x.className === "problem-star"));
 assert.ok(se.problemSelect.children[starIndex].textContent.startsWith("★ "));
 se.problemSelect.value="299"; await se.problemSelect.fire("change");
@@ -154,8 +157,8 @@ assert.deepEqual(JSON.parse(restoredStar.store.get("cpe49-starred")),[]);
 assert.equal(se.starToggle.attrs["aria-pressed"],"false");
 assert.ok(!se.problemList.children[starIndex].children.some(x => x.className === "problem-star"));
 assert.ok(!boot({"cpe49-starred":"bad"}).elements.starToggle.textContent.startsWith("★"));
-assert.equal(boot({"cpe49-current":100,"cpe49-starred":[100,100,999999]}).elements.starToggle.attrs["aria-pressed"],"true");
-const stale = boot({"cpe49-current":100,"cpe49-code":{"100":"// original"}});
+assert.equal(boot({"cpe49-collection":"legacy49","cpe49-current":100,"cpe49-starred":[100,100,999999]}).elements.starToggle.attrs["aria-pressed"],"true");
+const stale = boot({"cpe49-collection":"legacy49","cpe49-current":100,"cpe49-code":{"100":"// original"}});
 stale.store.set("cpe49-code",JSON.stringify({"100":"// newer from another tab","299":"// another problem"}));
 stale.windowEvents.pagehide();
 assert.equal(JSON.parse(stale.store.get("cpe49-code"))[100],"// newer from another tab","Closing an unchanged stale tab must not overwrite newer code");
@@ -172,7 +175,20 @@ const hosted = boot({},"cpe-49-practice.edgyvale16.chatgpt.site");
 assert.equal(hosted.elements.runButton.disabled,true);
 assert.equal(hosted.elements.localCompilerHelp.hidden,false);
 assert.equal(hosted.payloads.length,0);
-console.log("UI: all 49 problems, samples, persistence, migration, compile actions, search, and exam mode passed.");
+const edition=boot({'cpe49-code':{'10019':'// old private draft'},'cpe49-done':[10019,272,10035],'cpe49-starred':[10019,272],'cpe49-input-10019':'my old input'});
+assert.equal(edition.elements.solvedCount.textContent,'2 / 56','Only shared solved problems count toward the new collection');
+edition.elements.collectionSelect.value='legacy49'; await edition.elements.collectionSelect.fire('change');
+assert.equal(edition.elements.problemSelect.children.length,49);
+assert.equal(edition.elements.solvedCount.textContent,'3 / 49');
+edition.elements.problemSelect.value='10019';await edition.elements.problemSelect.fire('change');
+assert.equal(edition.elements.codeArea.value,'// old private draft');
+assert.equal(edition.elements.stdinArea.value,'my old input');
+assert.equal(edition.elements.starToggle.attrs['aria-pressed'],'true');
+edition.elements.collectionSelect.value='cpe56';await edition.elements.collectionSelect.fire('change');
+assert.equal(edition.elements.problemSelect.children.length,56);
+assert.equal(JSON.parse(edition.store.get('cpe49-code'))['10019'],'// old private draft');
+assert.deepEqual(JSON.parse(edition.store.get('cpe49-starred')),[10019,272]);
+console.log("UI: all 56 new problems and legacy records, samples, persistence, migration, compile actions, search, and exam mode passed.");
 
 async function worker(invalid = false) {
   const events = {}, map = new Map(), messages = [];
@@ -193,7 +209,7 @@ async function worker(invalid = false) {
   return {fire,map,keys,messages,get skipped(){return skipped;},offline:()=>{offline=true;}};
 }
 const sw=await worker();
-await sw.fire("install"); assert.equal(sw.skipped,true); assert.equal(sw.map.size,23);
+await sw.fire("install"); assert.equal(sw.skipped,true); assert.equal(sw.map.size,38);
 await sw.fire("activate"); assert.equal(sw.keys.has("cpe49-practice-v5"),false); assert.equal(sw.keys.has("other-app"),true);
 assert.equal(sw.messages[0].version,catalog.version);
 sw.offline();

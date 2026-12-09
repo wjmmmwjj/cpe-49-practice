@@ -1,10 +1,16 @@
-import pathlib, json, re, os, requests, sys
+import pathlib, json, re, os, requests, sys, subprocess
 root=pathlib.Path(__file__).resolve().parents[1]
 audit=pathlib.Path(os.environ["TEMP"])/"cpe49-audit"
 def read_js(name):
     raw=(root/"dist"/name).read_text(encoding="utf-8")
     return json.loads(raw.split("=",1)[1].strip().removesuffix(";"))
-problems=read_js("catalog.js")["problems"]
+catalog=read_js("catalog.js")
+if catalog.get('collection')=='CPE56' and '--legacy' not in sys.argv:
+    args=[sys.executable,str(root/'scripts/check-cpe56-solutions.py')]
+    if '--regression' in sys.argv:args.append('--regression')
+    if '--native' in sys.argv:args.append('--native')
+    sys.exit(subprocess.call(args))
+problems=catalog.get('legacyProblems',catalog['problems']) if '--legacy' in sys.argv else catalog['problems']
 fixtures={}
 for p in problems:
     text=(audit/(str(p["id"])+".txt")).read_text(encoding="utf-8")

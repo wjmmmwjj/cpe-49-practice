@@ -62,5 +62,13 @@ class ProgressTests(unittest.TestCase):
         snapshots=[json.loads(p.read_text(encoding='utf-8')) for p in (Path(self.temp.name)/'備份').glob('*.json')]
         self.assertTrue(any(s['values'].get('cpe49-code',{}).get('100')=='// old' for s in snapshots))
 
+    def test_collection_selection_and_legacy_ids_survive(self):
+        self.store.update({'legacy':{'cpe49-code':{'100':'// legacy'},'cpe49-done':[100],'cpe49-starred':[100]}})
+        self.store.update({'operations':[{'kind':'collection','id':272,'value':'legacy49'}]})
+        again=ProgressStore(self.temp.name,[100,272,299]).read()
+        self.assertEqual(again['values']['cpe49-collection'],'legacy49')
+        self.assertEqual(again['values']['cpe49-code']['100'],'// legacy')
+        self.assertEqual(again['values']['cpe49-starred'],[100])
+
 if __name__ == '__main__':
     unittest.main(verbosity=2)

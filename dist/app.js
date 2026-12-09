@@ -2,23 +2,23 @@
   "use strict";
   function initializeApp() {
   const catalog = window.CPE_CATALOG;
-  if (!catalog || catalog.version !== document.documentElement.dataset.version || !Array.isArray(catalog.problems) || catalog.problems.length !== 49) {
+  if (!catalog || catalog.version !== document.documentElement.dataset.version || !Array.isArray(catalog.problems) || catalog.problems.length !== 56) {
     window.showLoadError("題庫版本未載入完整，請按重新載入。");
     return;
   }
-  const problems = catalog.problems;
+  const allProblems = [...catalog.problems, ...(catalog.legacyProblems || [])];
+  let problems = readStore("cpe49-collection") === "legacy49" ? catalog.legacyProblems : catalog.problems;
   const lessons = window.CPE_TEACHING;
-  if (!lessons || lessons.version !== catalog.version || !lessons.problems || Object.keys(lessons.problems).length !== 49) {
-    window.showLoadError("49 題逐題教學未載入完整，請按重新載入。");
+  if (!lessons || lessons.version !== catalog.version || !lessons.problems || allProblems.some(p => !lessons.problems[p.id])) {
+    window.showLoadError("逐題教學未載入完整，請按重新載入。");
     return;
   }
   const originalStatements = window.CPE_STATEMENTS;
-  if (!originalStatements || originalStatements.version !== catalog.version || !originalStatements.problems || Object.keys(originalStatements.problems).length !== 49) {
-    window.showLoadError("49 題英文原始題面未載入完整，請按重新載入。");
+  if (!originalStatements || originalStatements.version !== catalog.version || !originalStatements.problems || allProblems.some(p => !originalStatements.problems[p.id])) {
+    window.showLoadError("英文原始題面未載入完整，請按重新載入。");
     return;
   }
-  const samples = Object.fromEntries(problems.map(function (p) { return [p.id, p.sample.input]; }));
-  const byId = new Map(problems.map(function (p) { return [p.id, p]; }));
+  const byId = new Map(allProblems.map(function (p) { return [p.id, p]; }));
   const el = function (id) { return document.getElementById(id); };
   const list = el("problemList");
   const search = el("search");
@@ -88,7 +88,7 @@
     return "#include <bits/stdc++.h>\nusing namespace std;\n\nint main() {\n    ios::sync_with_stdio(false);\n    cin.tie(nullptr);\n\n    // 在這裡開始寫程式\n    return 0;\n}\n";
   }
   function updateProgress() {
-    const solved = doneIds.length;
+    const solved = problems.filter(p => doneIds.includes(p.id)).length;
     el("solvedCount").textContent = solved + " / " + problems.length;
     el("progressText").textContent = "完成進度 " + Math.round(solved * 100 / problems.length) + "%";
     el("progressBar").style.width = (solved * 100 / problems.length) + "%";
@@ -98,7 +98,7 @@
     const filtered = problems.map(function (p, index) { return { problem: p, index: index }; })
       .filter(function (item) {
         const p = item.problem;
-        return !q || String(p.id).includes(q) || p.title.toLocaleLowerCase().includes(q) || p.zh.toLocaleLowerCase().includes(q);
+        return !q || String(p.id).includes(q) || (p.cpeCode || "").toLowerCase().includes(q) || p.title.toLocaleLowerCase().includes(q) || p.zh.toLocaleLowerCase().includes(q);
       });
     list.replaceChildren();
     if (!filtered.length) {
@@ -124,7 +124,7 @@
       level.className = "problem-level";
       level.textContent = p.practiceRank + " · " + p.practiceLevel;
       title.appendChild(level);
-      button.title = "建議練習順序 " + p.practiceRank + " / 49 · " + p.practiceLevel + " · UVA " + p.id;
+      button.title = "建議練習順序 " + p.practiceRank + " / " + problems.length + " · " + p.practiceLevel + " · UVA " + p.id + (p.cpeCode ? " · " + p.cpeCode : "");
       button.append(no, title);
       if (starredIds.includes(p.id)) {
         const star = document.createElement("span");
@@ -178,7 +178,7 @@
     runGeneration++;
     el("problemId").textContent = "UVA " + p.id;
     el("problemTitle").textContent = p.title;
-    el("practiceDifficulty").textContent = "練習 " + p.practiceRank + " / 49 · " + p.practiceLevel;
+    el("practiceDifficulty").textContent = "練習 " + p.practiceRank + " / " + problems.length + " · " + p.practiceLevel + (p.category ? " · " + p.category + " · " + p.cpeCode : "");
     el("originalProblemLink").href = p.url;
     el("originalProblemLink").textContent = p.url;
     el("originalProblemLink").setAttribute("aria-label", "開啟 UVA " + p.id + " 原始題目（新分頁）");
@@ -234,7 +234,7 @@
       savedInput = p.sample.input;
       writeStore("cpe49-input-" + p.id, savedInput);
     }
-    stdinArea.value = typeof savedInput === "string" ? savedInput : samples[p.id];
+    stdinArea.value = typeof savedInput === "string" ? savedInput : p.sample.input;
     baselineInput = stdinArea.value;
     updateExpectedOutput();
     solutionVisible = !examActive;
@@ -492,7 +492,7 @@
 
   search.addEventListener("input", renderList);
   function loadSampleInput() {
-    const sample = samples[problems[current].id] || "";
+    const sample = problems[current].sample.input;
     stdinArea.value = sample;
     saveCode();
     stdinArea.focus();
@@ -500,6 +500,15 @@
   el("loadSampleInput").addEventListener("click", loadSampleInput);
   el("problemSelect").addEventListener("change", function () {
     selectProblem(problems.findIndex(function (p) { return String(p.id) === el("problemSelect").value; }));
+  });
+  el("collectionSelect").addEventListener("change", function () {
+    saveCode();
+    writeStore("cpe49-collection", el("collectionSelect").value);
+    problems = el("collectionSelect").value === "legacy49" ? catalog.legacyProblems : catalog.problems;
+    search.value = "";
+    buildProblemSelect();
+    const lastIndex = problems.findIndex(p => p.id === readStore("cpe49-current"));
+    renderProblem(lastIndex < 0 ? 0 : lastIndex);
   });
   el("autoInput").addEventListener("click", function () {
     loadSampleInput();
@@ -630,12 +639,24 @@
     const status = el("offlineStatus");
     if (status) status.textContent = "此瀏覽器不支援離線快取";
   }
-  problems.forEach(function (p) {
-    const option = document.createElement("option");
-    option.value = String(p.id);
-    option.textContent = "UVA " + p.id + " · " + p.title;
-    el("problemSelect").appendChild(option);
-  });
+  function buildProblemSelect() {
+    const legacy = problems === catalog.legacyProblems;
+    el("collectionSelect").value = legacy ? "legacy49" : "cpe56";
+    el("catalogTitle").textContent = legacy ? "舊版49題" : "CPE56 題庫";
+    el("topCollectionLabel").textContent = legacy ? "舊版選集 · 49 題" : "CPE56 選集 · 56 題";
+    el("topEffectiveLabel").textContent = legacy ? "舊版練習與紀錄保留" : "2027 年起官方選集";
+    el("officialCollectionLink").href = legacy ? "https://cpe.mcu.edu.tw/environment.php#starList" : catalog.officialSource;
+    document.title = legacy ? "CPE 舊版49題 · 紀錄保留" : "CPE56 新版 C++ 練習";
+    list.setAttribute("aria-label", problems.length + " 題列表");
+    el("problemSelect").replaceChildren();
+    problems.forEach(function (p) {
+      const option = document.createElement("option");
+      option.value = String(p.id);
+      option.textContent = "UVA " + p.id + " · " + p.title;
+      el("problemSelect").appendChild(option);
+    });
+  }
+  buildProblemSelect();
   const lastId = readStore("cpe49-current");
   const lastIndex = problems.findIndex(function (p) { return p.id === lastId; });
   renderProblem(lastIndex < 0 ? 0 : lastIndex);

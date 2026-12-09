@@ -1,0 +1,399 @@
+{
+  "source": "https://cpe.mcu.edu.tw/cpelist.php",
+  "verifiedDate": "2026-12-09",
+  "effectiveYear": 2027,
+  "problems": [
+    {
+      "id": 272,
+      "cpeCode": "CPE56011",
+      "category": "輸入格式",
+      "title": "TEX Quotes",
+      "officialOrder": 1
+    },
+    {
+      "id": 11356,
+      "cpeCode": "CPE56012",
+      "category": "輸入格式",
+      "title": "Dates",
+      "officialOrder": 2
+    },
+    {
+      "id": 1586,
+      "cpeCode": "CPE56013",
+      "category": "輸入格式",
+      "title": "Molar mass",
+      "officialOrder": 3
+    },
+    {
+      "id": 392,
+      "cpeCode": "CPE56014",
+      "category": "輸入格式",
+      "title": "Polynomial Showdown",
+      "officialOrder": 4
+    },
+    {
+      "id": 12289,
+      "cpeCode": "CPE56021",
+      "category": "字串字元",
+      "title": "OneTwo Three",
+      "officialOrder": 5
+    },
+    {
+      "id": 11541,
+      "cpeCode": "CPE56022",
+      "category": "字串字元",
+      "title": "Decoding",
+      "officialOrder": 6
+    },
+    {
+      "id": 11576,
+      "cpeCode": "CPE56023",
+      "category": "字串字元",
+      "title": "Scrolling Sign",
+      "officialOrder": 7
+    },
+    {
+      "id": 10921,
+      "cpeCode": "CPE56024",
+      "category": "字串字元",
+      "title": "Find The Telephone",
+      "officialOrder": 8
+    },
+    {
+      "id": 11650,
+      "cpeCode": "CPE56031",
+      "category": "日期時間",
+      "title": "Mirror Clock",
+      "officialOrder": 9
+    },
+    {
+      "id": 11947,
+      "cpeCode": "CPE56032",
+      "category": "日期時間",
+      "title": "Cancer or Scorpio",
+      "officialOrder": 10
+    },
+    {
+      "id": 11219,
+      "cpeCode": "CPE56033",
+      "category": "日期時間",
+      "title": "How old are you?",
+      "officialOrder": 11
+    },
+    {
+      "id": 11309,
+      "cpeCode": "CPE56034",
+      "category": "日期時間",
+      "title": "COUNTING CHAOS",
+      "officialOrder": 12
+    },
+    {
+      "id": 12468,
+      "cpeCode": "CPE56041",
+      "category": "算子運算",
+      "title": "Zapping",
+      "officialOrder": 13
+    },
+    {
+      "id": 10035,
+      "cpeCode": "CPE56042",
+      "category": "算子運算",
+      "title": "Primary Arithmetic",
+      "officialOrder": 14
+    },
+    {
+      "id": 13178,
+      "cpeCode": "CPE56043",
+      "category": "算子運算",
+      "title": "Is it multiple of 3?",
+      "officialOrder": 15
+    },
+    {
+      "id": 275,
+      "cpeCode": "CPE56044",
+      "category": "算子運算",
+      "title": "Expanding Fractions",
+      "officialOrder": 16
+    },
+    {
+      "id": 10699,
+      "cpeCode": "CPE56051",
+      "category": "質因倍數",
+      "title": "Count the factors",
+      "officialOrder": 17
+    },
+    {
+      "id": 412,
+      "cpeCode": "CPE56052",
+      "category": "質因倍數",
+      "title": "Pi",
+      "officialOrder": 18
+    },
+    {
+      "id": 993,
+      "cpeCode": "CPE56053",
+      "category": "質因倍數",
+      "title": "Product of digits",
+      "officialOrder": 19
+    },
+    {
+      "id": 516,
+      "cpeCode": "CPE56054",
+      "category": "質因倍數",
+      "title": "Prime Land",
+      "officialOrder": 20
+    },
+    {
+      "id": 446,
+      "cpeCode": "CPE56061",
+      "category": "進制基底",
+      "title": "Kibbles n\" Bits \"n\" Bits \"n\" Bits\"",
+      "officialOrder": 21
+    },
+    {
+      "id": 11398,
+      "cpeCode": "CPE56062",
+      "category": "進制基底",
+      "title": "The Base-1 Number System",
+      "officialOrder": 22
+    },
+    {
+      "id": 11121,
+      "cpeCode": "CPE56063",
+      "category": "進制基底",
+      "title": "Base -2",
+      "officialOrder": 23
+    },
+    {
+      "id": 948,
+      "cpeCode": "CPE56064",
+      "category": "進制基底",
+      "title": "Fibonaccimal Base",
+      "officialOrder": 24
+    },
+    {
+      "id": 10189,
+      "cpeCode": "CPE56071",
+      "category": "二維寫真",
+      "title": "Minesweeper",
+      "officialOrder": 25
+    },
+    {
+      "id": 10010,
+      "cpeCode": "CPE56072",
+      "category": "二維寫真",
+      "title": "Where''s Waldorf?",
+      "officialOrder": 26
+    },
+    {
+      "id": 706,
+      "cpeCode": "CPE56073",
+      "category": "二維寫真",
+      "title": "LC-Display",
+      "officialOrder": 27
+    },
+    {
+      "id": 10800,
+      "cpeCode": "CPE56074",
+      "category": "二維寫真",
+      "title": "Not That Kind of Graph",
+      "officialOrder": 28
+    },
+    {
+      "id": 10018,
+      "cpeCode": "CPE56081",
+      "category": "規則模擬",
+      "title": "Reverse and Add",
+      "officialOrder": 29
+    },
+    {
+      "id": 10409,
+      "cpeCode": "CPE56082",
+      "category": "規則模擬",
+      "title": "Die Game",
+      "officialOrder": 30
+    },
+    {
+      "id": 11743,
+      "cpeCode": "CPE56083",
+      "category": "規則模擬",
+      "title": "Credit Check",
+      "officialOrder": 31
+    },
+    {
+      "id": 10258,
+      "cpeCode": "CPE56084",
+      "category": "規則模擬",
+      "title": "Contest Scoreboard",
+      "officialOrder": 32
+    },
+    {
+      "id": 478,
+      "cpeCode": "CPE56091",
+      "category": "正暴窮舉",
+      "title": "Points in Figures: Rectangles, Circles, and Triangles",
+      "officialOrder": 33
+    },
+    {
+      "id": 10365,
+      "cpeCode": "CPE56092",
+      "category": "正暴窮舉",
+      "title": "Blocks",
+      "officialOrder": 34
+    },
+    {
+      "id": 1225,
+      "cpeCode": "CPE56093",
+      "category": "正暴窮舉",
+      "title": "Digit Counting",
+      "officialOrder": 35
+    },
+    {
+      "id": 11728,
+      "cpeCode": "CPE56094",
+      "category": "正暴窮舉",
+      "title": "Alternate Task",
+      "officialOrder": 36
+    },
+    {
+      "id": 880,
+      "cpeCode": "CPE56101",
+      "category": "二維排數",
+      "title": "Cantor Fractions",
+      "officialOrder": 37
+    },
+    {
+      "id": 913,
+      "cpeCode": "CPE56102",
+      "category": "二維排數",
+      "title": "Joana and the Odd Numbers",
+      "officialOrder": 38
+    },
+    {
+      "id": 10161,
+      "cpeCode": "CPE56103",
+      "category": "二維排數",
+      "title": "Ant on a Chessboard",
+      "officialOrder": 39
+    },
+    {
+      "id": 10920,
+      "cpeCode": "CPE56104",
+      "category": "二維排數",
+      "title": "Spiral Tap",
+      "officialOrder": 40
+    },
+    {
+      "id": 530,
+      "cpeCode": "CPE56111",
+      "category": "排列組合",
+      "title": "Binomial Showdown",
+      "officialOrder": 41
+    },
+    {
+      "id": 10943,
+      "cpeCode": "CPE56112",
+      "category": "排列組合",
+      "title": "How do you add?",
+      "officialOrder": 42
+    },
+    {
+      "id": 729,
+      "cpeCode": "CPE56113",
+      "category": "排列組合",
+      "title": "The Hamming Distance Problem",
+      "officialOrder": 43
+    },
+    {
+      "id": 10098,
+      "cpeCode": "CPE56114",
+      "category": "排列組合",
+      "title": "Generating Fast",
+      "officialOrder": 44
+    },
+    {
+      "id": 10327,
+      "cpeCode": "CPE56121",
+      "category": "排序處秩",
+      "title": "Flip Sort",
+      "officialOrder": 45
+    },
+    {
+      "id": 11369,
+      "cpeCode": "CPE56122",
+      "category": "排序處秩",
+      "title": "Shopaholic",
+      "officialOrder": 46
+    },
+    {
+      "id": 11942,
+      "cpeCode": "CPE56123",
+      "category": "排序處秩",
+      "title": "Lumberjack Sequencing",
+      "officialOrder": 47
+    },
+    {
+      "id": 11039,
+      "cpeCode": "CPE56124",
+      "category": "排序處秩",
+      "title": "Building designing",
+      "officialOrder": 48
+    },
+    {
+      "id": 642,
+      "cpeCode": "CPE56131",
+      "category": "集合映對",
+      "title": "Word Amalgamation",
+      "officialOrder": 49
+    },
+    {
+      "id": 12820,
+      "cpeCode": "CPE56132",
+      "category": "集合映對",
+      "title": "Cool Word",
+      "officialOrder": 50
+    },
+    {
+      "id": 496,
+      "cpeCode": "CPE56133",
+      "category": "集合映對",
+      "title": "Simply Subsets",
+      "officialOrder": 51
+    },
+    {
+      "id": 10730,
+      "cpeCode": "CPE56134",
+      "category": "集合映對",
+      "title": "Antiarithmetic",
+      "officialOrder": 52
+    },
+    {
+      "id": 10935,
+      "cpeCode": "CPE56141",
+      "category": "堆疊佇列",
+      "title": "Throwing cards away I",
+      "officialOrder": 53
+    },
+    {
+      "id": 13190,
+      "cpeCode": "CPE56142",
+      "category": "堆疊佇列",
+      "title": "Rockabye Tobby",
+      "officialOrder": 54
+    },
+    {
+      "id": 673,
+      "cpeCode": "CPE56143",
+      "category": "堆疊佇列",
+      "title": "Parentheses Balance",
+      "officialOrder": 55
+    },
+    {
+      "id": 11352,
+      "cpeCode": "CPE56144",
+      "category": "堆疊佇列",
+      "title": "Crazy King",
+      "officialOrder": 56
+    }
+  ]
+}

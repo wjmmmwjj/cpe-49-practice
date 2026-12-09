@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="zh-Hant" data-version="20261209-r30">
+<html lang="zh-Hant" data-version="20261209-cpe56-r31">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101923">
-  <meta name="description" content="CPE 一星 49 題中文題意、C++ 範例與線上編譯練習。">
-  <title>CPE 49 題實戰練習</title>
-  <link rel="stylesheet" href="./style.css?v=20261209-r30">
+  <meta name="description" content="2027 新版 CPE56 完整英文原題、繁體中文逐題教學、每行註解 C++ 範例與離線練習，並保留舊版49題紀錄。">
+  <title>CPE56 新版 C++ 練習</title>
+  <link rel="stylesheet" href="./style.css?v=20261209-cpe56-r31">
 </head>
 <body data-view="question">
   <header class="topbar">
     <a class="brand" href="./" aria-label="CPE 練習首頁"><span class="brand-mark">C</span><span>CPE<span class="brand-light"> / PRACTICE</span></span></a>
-    <div class="top-meta"><span class="official-dot"></span><span>一星選集 · 49 題</span><span class="top-separator">2027 起官方改用 CPE56</span></div>
+    <div class="top-meta"><span class="official-dot"></span><span id="topCollectionLabel">CPE56 選集 · 56 題</span><span id="topEffectiveLabel" class="top-separator">2027 年起官方選集</span></div>
     <div class="header-actions">
       <div class="timer-wrap"><span class="timer-label">模擬計時</span><strong id="timerDisplay">03:00:00</strong><button id="timerToggle" class="timer-button">開始</button></div>
       <button id="examMode" class="exam-button" aria-pressed="false">模擬考模式</button>
     </div>
   </header>
-  <div id="loadNotice" class="load-notice" role="status"><span id="loadMessage">正在載入 49 題完整題庫…</span><button id="retryLoad" type="button">重新載入</button></div>
+  <div id="loadNotice" class="load-notice" role="status"><span id="loadMessage">正在載入 CPE56 完整題庫…</span><button id="retryLoad" type="button">重新載入</button></div>
   <noscript><p class="load-notice">請啟用 JavaScript 以使用題庫和程式編輯器。</p></noscript>
 
   <div class="mobile-switch" role="tablist" aria-label="切換練習區域">
@@ -28,19 +28,21 @@
   <div class="app-layout">
     <aside class="catalog">
       <div class="catalog-head">
-        <div><p class="eyebrow">PROBLEM SET</p><h2>一星題庫</h2></div>
-        <span id="solvedCount" class="count-pill">0 / 49</span>
+        <div><p class="eyebrow">PROBLEM SET</p><h2 id="catalogTitle">CPE56 題庫</h2></div>
+        <span id="solvedCount" class="count-pill">0 / 56</span>
       </div>
       <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜尋題號或名稱" autocomplete="off"></label>
       <div class="catalog-progress"><span id="progressText">完成進度</span><div class="progress-track"><span id="progressBar"></span></div></div>
       <p class="practice-order-note" title="依所需語法、演算法與細節安排，屬於建議練習順序，並非官方難度">練習順序：由簡單到困難</p>
-      <nav id="problemList" class="problem-list" aria-label="49 題列表"></nav>
-      <div class="catalog-foot"><span>官方指定選集</span><a href="https://cpe.mcu.edu.tw/environment.php#starList" target="_blank" rel="noopener">查看官方題庫</a></div>
+      <nav id="problemList" class="problem-list" aria-label="56 題列表"></nav>
+      <div class="catalog-foot"><span>官方指定選集</span><a id="officialCollectionLink" href="https://cpe.mcu.edu.tw/cpelist.php" target="_blank" rel="noopener">查看官方題庫</a></div>
     </aside>
 
     <main class="workspace">
       <section class="pane question-pane" aria-label="題目區">
         <div class="problem-heading">
+          <label class="collection-picker">題庫版本<select id="collectionSelect" aria-label="題庫版本"><option value="cpe56">CPE56 · 2027 新版（56題）</option><option value="legacy49">舊版49題（保留程式與紀錄）</option></select></label>
+          <p class="collection-note">新版僅與舊版共用 5 題；舊程式、完成紀錄與星號均保留，可切換查看。</p>
           <label class="mobile-problem-picker">選擇題目<select id="problemSelect" aria-label="選擇題目"></select></label>
           <div class="problem-kicker"><span id="problemId" class="problem-id">UVA 100</span><span class="dot-divider">·</span><span id="practiceDifficulty"></span></div>
           <h1 id="problemTitle">The 3n + 1 Problem</h1>
@@ -125,14 +127,14 @@
     <p id="wordBase" class="word-base" hidden></p>
     <p id="wordMeaning" class="word-meaning"></p>
   </aside>
-  <script src="./bootstrap.js?v=20261209-r30"></script>
-  <script src="./catalog.js?v=20261209-r30"></script>
-  <script src="./statements.js?v=20261209-r30"></script>
-  <script src="./teaching.js?v=20261209-r30"></script>
-  <script src="./editor.js?v=20261209-r30"></script>
-  <script src="./progress.js?v=20261209-r30"></script>
-  <script src="./app.js?v=20261209-r30"></script>
-  <script src="./dictionary.js?v=20261209-r30"></script>
-  <script src="./word-lookup.js?v=20261209-r30"></script>
+  <script src="./bootstrap.js?v=20261209-cpe56-r31"></script>
+  <script src="./catalog.js?v=20261209-cpe56-r31"></script>
+  <script src="./statements.js?v=20261209-cpe56-r31"></script>
+  <script src="./teaching.js?v=20261209-cpe56-r31"></script>
+  <script src="./editor.js?v=20261209-cpe56-r31"></script>
+  <script src="./progress.js?v=20261209-cpe56-r31"></script>
+  <script src="./app.js?v=20261209-cpe56-r31"></script>
+  <script src="./dictionary.js?v=20261209-cpe56-r31"></script>
+  <script src="./word-lookup.js?v=20261209-cpe56-r31"></script>
 </body>
 </html>

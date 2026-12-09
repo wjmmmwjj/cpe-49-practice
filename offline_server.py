@@ -24,10 +24,10 @@ MAX_OUTPUT = 1024 * 1024
 COMPILE_SECONDS = 25
 RUN_SECONDS = 3
 SLOTS = threading.BoundedSemaphore(2)
-SERVER_VERSION = "20261208-r28"
+SERVER_VERSION = "20261209-cpe56-r31"
 _catalog_text = (DIST / "catalog.js").read_text(encoding="utf-8")
 _catalog = json.loads(_catalog_text.split("=", 1)[1].strip().removesuffix(";"))
-RECORDS = ProgressStore(ROOT / "學習紀錄", [p["id"] for p in _catalog["problems"]])
+RECORDS = ProgressStore(ROOT / "學習紀錄", [p["id"] for p in _catalog["problems"] + _catalog.get("legacyProblems", [])])
 
 
 @contextmanager

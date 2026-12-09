@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "dist" / "catalog.js"
 OUT = ROOT / "dist" / "statements.js"
 FIGURES = ROOT / "dist" / "statements"
-PDF_CACHE = pathlib.Path(tempfile.gettempdir()) / "cpe49-official-pdfs"
+PDF_CACHE = pathlib.Path(tempfile.gettempdir()) / "cpe56-official"
 PDF_CACHE.mkdir(parents=True, exist_ok=True)
 FIGURES.mkdir(parents=True, exist_ok=True)
 
@@ -127,13 +127,14 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
 
 first_pdf = pymupdf.open(downloaded[problems[0]["id"]])
 first_page = first_pdf[0]
-logo_block = next(
+logo_block = next((
     block for block in first_page.get_text("dict")["blocks"]
     if block.get("type") == 1 and block["bbox"][3] - block["bbox"][1] < 40
     and block["bbox"][2] - block["bbox"][0] >= 80
-)
+), None)
 logo_path = FIGURES / "uva-logo.png"
-first_page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=pymupdf.Rect(logo_block["bbox"]), alpha=False).save(logo_path)
+if logo_block:
+    first_page.get_pixmap(matrix=pymupdf.Matrix(2, 2), clip=pymupdf.Rect(logo_block["bbox"]), alpha=False).save(logo_path)
 
 statements = {
     "version": catalog["version"],
@@ -144,6 +145,10 @@ statements = {
     },
 }
 
+legacy_path = ROOT / 'scripts' / 'legacy49-statements.json'
+if legacy_path.exists():
+    legacy = json.loads(legacy_path.read_text(encoding='utf-8'))
+    statements['problems'] = {**legacy['problems'], **statements['problems']}
 payload = json.dumps(statements, ensure_ascii=False, separators=(",", ":"))
 payload = payload.replace("<", "\\u003c").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
 OUT.write_text("window.CPE_STATEMENTS=" + payload + ";\n", encoding="utf-8")

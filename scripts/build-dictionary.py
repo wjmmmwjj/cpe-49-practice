@@ -16,7 +16,7 @@ catalog = json.loads(catalog_text.split("=",1)[1].strip().removesuffix(";"))
 statements_text = (OUT / "statements.js").read_text(encoding="utf-8")
 statements = json.loads(statements_text.split("=",1)[1].strip().removesuffix(";"))
 needed = set()
-for p in catalog["problems"]:
+for p in {p['id']:p for p in catalog.get('legacyProblems',[])+catalog['problems']}.values():
     blocks = statements["problems"][str(p["id"])]["blocks"]
     text = " ".join([p["title"],*[b.get("text",b.get("sample",b.get("heading",""))) for b in blocks],p["sample"]["input"],p["sample"]["output"]])
     needed.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:['-][A-Za-z]+)*",text))
@@ -219,6 +219,9 @@ for token in ["d-th","i-th","j-th"]: entries[token]="第 "+token[0]+" 個；指�
 for token in ["dij","mij"]: entries[token]="矩陣第 i 列、第 j 行的元素或相關變數"
 for token in ["abcdefghi","jklmnopqrstuvwxyz"]: entries[token]="範例測資中的字母序列。"
 # Include one-letter variables that appear in sample formats.
+extra_vocabulary = ROOT / 'scripts' / 'cpe56-extra-vocabulary.json'
+if extra_vocabulary.exists():
+    entries.update(json.loads(extra_vocabulary.read_text(encoding='utf-8')))
 for letter in "abcdefghijklmnopqrstuvwxyz":
     entries.setdefault(letter,"字母 "+letter+"；題目中的變數或代號")
 # Resolve inflections used in the actual 49 statements first.

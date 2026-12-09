@@ -42,7 +42,7 @@ const catalog=JSON.parse(catalogText.slice(catalogText.indexOf("=")+1).trim().sl
 const statementText=read("statements.js");
 const statements=JSON.parse(statementText.slice(statementText.indexOf("=")+1).trim().slice(0,-1));
 let words=new Set();
-for(const p of catalog.problems){
+for(const p of [...catalog.problems,...(catalog.legacyProblems||[])]){
  const text=[p.title,...statements.problems[p.id].blocks.map(b=>b.text||b.sample||b.heading||""),p.sample.input,p.sample.output].join(" ");
  for(const word of text.match(/[A-Za-z]+(?:['-][A-Za-z]+)*/g)||[]) words.add(word);
 }

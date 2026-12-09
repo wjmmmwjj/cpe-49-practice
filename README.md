@@ -1,7 +1,15 @@
-# CPE 49 題離線 C++ 練習
+# CPE56 新版 C++ 練習（2027 年起適用）
 
-提供 49 題 UVa 官方英文題面全文、中文整理、C++14 解答及測資練習。
+提供官方新版 CPE56 的 56 題 UVa 英文原題全文、繁體中文教學、每行中文註解的簡單 C++14 解法及測資練習。
 本機版的讀題、編輯、編譯與執行全部不需要網際網路。
+
+官方清單：https://cpe.mcu.edu.tw/cpelist.php （2026-12-09 核對）
+
+官方公告 2027 年起每次 CPE 有一題選自 CPE56，原 CPE49 選集停止使用。
+兩份清單只有 UVa 272、10035、948、10189、10409 共 5 題相同，不能只新增 7 題。
+本專案預設顯示新版 56 題；題目區的「題庫版本」可切回舊版 49 題，保留原有程式、完成紀錄與星號。
+主進度只計算目前題庫；「全部紀錄（含舊版）」顯示所有保留下來的紀錄。
+GitHub 倉庫與網站網址維持原名稱，避免網址改變導致瀏覽器紀錄分離。
 
 ## GitHub Pages 網站
 
@@ -39,13 +47,14 @@ GitHub 上傳內容不包含個人學習紀錄、歷史備份或編譯器執行�
 
 ## 題庫與介面
 
-- 49 題直接顯示完整 UVa 原始英文題面，包括 Input、Output、Sample Input、Sample Output 與題面圖示
+- 56 題直接顯示完整 UVa 原始英文題面，包括 Input、Output、Sample Input、Sample Output 與題面圖示
+- 每題保留官方 CPE56 題號、分類與原始網址，可用 CPE 題號或 UVa 題號搜尋
 - 每題標題下方顯示對應的 UVA 原始網址，點擊可在新分頁開啟（開啟外部網址需要網路）
 - UVA 題面版型、Latin Modern 字體與全部題庫檔案均在本機
 - 英文題目反白單一英文單字，即顯示繁體中文意思；支援大小寫、複數與時態，點別處或按 Esc 關閉
 - 約 1.4 萬個離線詞條，加上約 1.6 萬個詞形索引；目前題庫畫面中的單字均有對應解釋
 - 編輯 C++、自訂測資、載入簡單參考解法
-- 49 題依建議練習難度由簡單到困難排列，題號仍保留；完成狀態與程式按題號保存
+- 56 題依建議練習難度由簡單到困難排列，題號仍保留；完成狀態與程式按題號保存
 - 範例採一般陣列、索引迴圈與 if/else，每行中文註解直接寫在完整 C++ 程式內
 - 「查看範例程式」移到完整解答，「複製範例程式（含註解）」可一次複製全份程式
 - C++ 語法上色、行號、自動縮排、括號與引號配對；Tab／Shift+Tab 支援多行增減縮排
@@ -80,8 +89,8 @@ GitHub 上傳內容不包含個人學習紀錄、歷史備份或編譯器執行�
 
 已在本機 GCC 6.3.0 驗證：
 
-- 49 題官方範例輸出
-- 49 題本站測資
+- 新版 56 題官方範例輸出全部相符
+- 18 組新版邊界驗證，包含完整一天的回文時間、小排列的反等差檢查、閏年、負二進位、幾何座標與舊紀錄保留
 - 14 組邊界與回歸測試
 - 實際 HTTP 編譯、編譯錯誤、無限迴圈逾時、輸出上限
 - 本機請求來源檢查
@@ -96,6 +105,8 @@ GitHub 上傳內容不包含個人學習紀錄、歷史備份或編譯器執行�
     python scripts/check-runner-recovery.py
     python scripts/check-progress.py
     node scripts/check-progress.mjs
+    python scripts/check-cpe56-solutions.py
+    python scripts/check-cpe56-solutions.py --regression
     python scripts/check-solutions.py
     python scripts/check-solutions.py --practice
     python scripts/check-solutions.py --regression
@@ -103,7 +114,13 @@ GitHub 上傳內容不包含個人學習紀錄、歷史備份或編譯器執行�
 驗證腳本使用 requests 對本機服務送出請求；產品本身只使用 Python 標準函式庫。
 如需重新下載 UVa 原始題面並更新離線全文，需要網路與 pymupdf：
 
+    python scripts/fetch-cpe56.py
+    python scripts/build-cpe56.py
     python scripts/build-statements.py
+
+新版內容由 `scripts/cpe56-content.py` 維護，官方題號清單在 `scripts/cpe56-source.json`。
+`scripts/legacy49-*.json` 是不含個人資料的舊題庫快照，供保留舊題與歷史紀錄使用。
+Linux 可用 `python3 scripts/check-cpe56-solutions.py --native` 直接以本機 g++ 驗證；GitHub Actions 也會自動驗證。
 
 PDF 文字參考快取只供維護檢查：
 

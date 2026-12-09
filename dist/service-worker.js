@@ -1,4 +1,4 @@
-const VERSION = "20261209-r30";
+const VERSION = "20261209-cpe56-r31";
 const CACHE_NAME = "cpe49-practice-" + VERSION;
 const BASE = self.registration.scope;
 const INDEX_URL = new URL("index.html", BASE).href;
@@ -19,12 +19,27 @@ const APP_URLS = [
   "fonts/lmmono10-regular.otf",
   "statements/10221-figure-1.png",
   "statements/10226-figure-1.png",
+  "statements/10365-figure-1.png",
   "statements/10409-figure-1.png",
   "statements/10415-figure-1.png",
   "statements/10642-figure-1.png",
+  "statements/10730-figure-1.png",
   "statements/10812-figure-1.png",
+  "statements/10920-figure-1.png",
+  "statements/10935-figure-1.png",
+  "statements/10943-figure-1.png",
   "statements/11150-figure-1.png",
+  "statements/11309-figure-1.png",
   "statements/11332-figure-1.png",
+  "statements/11352-figure-1.png",
+  "statements/11369-figure-1.png",
+  "statements/11650-figure-1.png",
+  "statements/11743-figure-1.png",
+  "statements/13178-figure-1.png",
+  "statements/1586-figure-1.png",
+  "statements/478-figure-1.png",
+  "statements/880-figure-1.png",
+  "statements/913-figure-1.png",
   "statements/uva-logo.png"
 ].map(path => new URL(path, BASE).href);
 
